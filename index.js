@@ -8,6 +8,8 @@ const servicioController = require('./controllers/servicio.controller');
 
 
 const app = express();
+app.set('view engine', 'ejs');
+
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 
@@ -23,6 +25,16 @@ app.get('/clientes/:id',clienteController.consultarId);
 app.post('/clientes', clienteController.registrar);
 app.put('/clientes/:id',clienteController.actualizar);
 app.delete('/clientes/:id',clienteController.eliminar);
+
+app.get('/listarClientes', function(req,res){
+   fetch('https://apibasica344-oljs.onrender.com/clientes')
+   .then(response => response.json())
+   .then(data => {
+       res.render('pages/index2',
+           {clientes:data}
+       )
+   });
+});
 
 app.get('/Producto', productoController.consultar);
 app.get('/Producto/:id',productoController.consultarId);
