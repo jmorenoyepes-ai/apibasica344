@@ -3,12 +3,12 @@ const mongoose = require('mongoose');
 const clienteSchema = new mongoose.Schema({
   nombre: { 
     type: String, 
-    required: true 
+    required: [true, 'Se te olvido ingresar el nombre'] 
 },
   email: { 
     type: String, 
-    required: true, 
-    unique: true
+    required: [true, 'Debes ingresar el email' ],
+    unique: [true, 'Ese correo ya existe , debe ingresar otro']
  },
   telefono: { 
     type: String 
